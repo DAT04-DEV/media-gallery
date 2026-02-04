@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Gallery - Xem & Chỉnh sửa Ảnh/Video</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 Media Gallery</h1>
+            <p>Upload và điều chỉnh ảnh/video của bạn</p>
+        </header>
+
+        <!-- Upload Section -->
+        <section class="upload-section">
+            <div class="upload-box">
+                <input type="file" id="fileInput" accept="image/*,video/*" multiple>
+                <label for="fileInput" class="upload-label">
+                    <span class="upload-icon">📁</span>
+                    <span>Click để chọn ảnh/video hoặc kéo thả vào đây</span>
+                    <span class="upload-hint">Hỗ trợ: JPG, PNG, GIF, MP4, WebM</span>
+                </label>
+            </div>
+        </section>
+
+        <!-- Media Display -->
+        <section class="media-section">
+            <div class="media-container">
+                <img id="imageDisplay" src="" alt="Image Preview" style="display: none;">
+                <video id="videoDisplay" controls style="display: none;">
+                    <source src="" type="video/mp4">
+                    Trình duyệt của bạn không hỗ trợ video.
+                </video>
+            </div>
+
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <h3>⚙️ Điều chỉnh</h3>
+                
+                <!-- Rotation Controls -->
+                <div class="control-group">
+                    <label>🔄 Xoay:</label>
+                    <div class="button-group">
+                        <button onclick="rotate(-90)" class="btn">↶ 90°</button>
+                        <button onclick="rotate(90)" class="btn">↷ 90°</button>
+                        <button onclick="rotate(180)" class="btn">⟲ 180°</button>
+                        <button onclick="resetRotation()" class="btn btn-secondary">Reset</button>
+                    </div>
+                </div>
+
+                <!-- Zoom Controls -->
+                <div class="control-group">
+                    <label>🔍 Zoom:</label>
+                    <div class="slider-group">
+                        <button onclick="zoomIn()" class="btn">+</button>
+                        <input type="range" id="zoomSlider" min="50" max="200" value="100" oninput="updateZoom(this.value)">
+                        <button onclick="zoomOut()" class="btn">−</button>
+                        <span id="zoomValue">100%</span>
+                    </div>
+                </div>
+
+                <!-- Filter Controls -->
+                <div class="control-group">
+                    <label>🎨 Filter:</label>
+                    <div class="button-group">
+                        <button onclick="applyFilter('none')" class="btn">Gốc</button>
+                        <button onclick="applyFilter('grayscale')" class="btn">Grayscale</button>
+                        <button onclick="applyFilter('sepia')" class="btn">Sepia</button>
+                        <button onclick="applyFilter('invert')" class="btn">Invert</button>
+                        <button onclick="applyFilter('blur')" class="btn">Blur</button>
+                    </div>
+                </div>
+
+                <!-- Brightness -->
+                <div class="control-group">
+                    <label>☀️ Độ sáng:</label>
+                    <div class="slider-group">
+                        <input type="range" id="brightnessSlider" min="0" max="200" value="100" oninput="updateBrightness(this.value)">
+                        <span id="brightnessValue">100%</span>
+                    </div>
+                </div>
+
+                <!-- Contrast -->
+                <div class="control-group">
+                    <label>🌗 Độ tương phản:</label>
+                    <div class="slider-group">
+                        <input type="range" id="contrastSlider" min="0" max="200" value="100" oninput="updateContrast(this.value)">
+                        <span id="contrastValue">100%</span>
+                    </div>
+                </div>
+
+                <!-- Flip Controls -->
+                <div class="control-group">
+                    <label>🔀 Lật:</label>
+                    <div class="button-group">
+                        <button onclick="flipHorizontal()" class="btn">↔️ Ngang</button>
+                        <button onclick="flipVertical()" class="btn">↕️ Dọc</button>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="control-group">
+                    <div class="button-group">
+                        <button onclick="resetAll()" class="btn btn-warning">🔄 Reset All</button>
+                        <button onclick="downloadMedia()" class="btn btn-success">💾 Tải xuống</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="gallery-section">
+            <h3>📂 File đã upload</h3>
+            <div id="gallery" class="gallery-grid"></div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+
+# Node modules (if you add npm later)
+node_modules/
+package-lock.json
+
+# Large files warning
+# GitHub has a 100MB file size limit
+# Consider using Git LFS for files > 50MB
