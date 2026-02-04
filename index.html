@@ -3,15 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Media Gallery - Xem & Chỉnh sửa Ảnh/Video</title>
+    <title>Media Gallery - AI Studio</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>🎨 Media Gallery</h1>
-            <p>Upload và điều chỉnh ảnh/video của bạn</p>
+            <h1>🎨 AI Media Studio</h1>
+            <p>Upload, chỉnh sửa và tạo ảnh/video bằng AI</p>
         </header>
+
+        <!-- AI Features Section -->
+        <section class="ai-features-section">
+            <h2>🤖 Tính năng AI</h2>
+            <div class="ai-features-grid">
+                <!-- Feature 1: Generate Image/Video -->
+                <div class="ai-feature-card">
+                    <h3>🎨 Sinh ảnh/video từ mô tả</h3>
+                    <textarea id="generatePrompt" placeholder="Mô tả ảnh/video bạn muốn tạo...&#10;Ví dụ: A beautiful sunset over the ocean with dolphins jumping"></textarea>
+                    <div class="ai-controls">
+                        <select id="generateType">
+                            <option value="image">Tạo ảnh</option>
+                            <option value="video">Tạo video</option>
+                        </select>
+                        <button onclick="generateMedia()" class="btn btn-ai">🎨 Tạo ngay</button>
+                    </div>
+                    <div id="generateResult" class="ai-result"></div>
+                </div>
+
+                <!-- Feature 2: Image Captioning -->
+                <div class="ai-feature-card">
+                    <h3>📝 Sinh mô tả cho ảnh</h3>
+                    <div class="upload-mini">
+                        <input type="file" id="captionImageInput" accept="image/*">
+                        <label for="captionImageInput" class="upload-label-mini">
+                            <span>📷 Chọn ảnh cần mô tả</span>
+                        </label>
+                    </div>
+                    <img id="captionPreview" class="preview-image" style="display: none;">
+                    <button onclick="generateCaption()" class="btn btn-ai">📝 Tạo mô tả</button>
+                    <div id="captionResult" class="ai-result"></div>
+                </div>
+
+                <!-- Feature 3: Image Denoising -->
+                <div class="ai-feature-card">
+                    <h3>✨ Khử nhiễu ảnh</h3>
+                    <div class="upload-mini">
+                        <input type="file" id="denoiseImageInput" accept="image/*">
+                        <label for="denoiseImageInput" class="upload-label-mini">
+                            <span>📷 Chọn ảnh bị nhiễu</span>
+                        </label>
+                    </div>
+                    <img id="denoisePreview" class="preview-image" style="display: none;">
+                    <div class="denoise-controls">
+                        <label>Mức độ khử nhiễu:</label>
+                        <input type="range" id="denoiseLevel" min="1" max="10" value="5">
+                        <span id="denoiseLevelValue">5</span>
+                    </div>
+                    <button onclick="denoiseImage()" class="btn btn-ai">✨ Khử nhiễu</button>
+                    <div id="denoiseResult" class="ai-result"></div>
+                </div>
+            </div>
+        </section>
 
         <!-- Upload Section -->
         <section class="upload-section">
@@ -117,6 +170,7 @@
         </section>
     </div>
 
+    <script src="media-list.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
